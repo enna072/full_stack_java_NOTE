@@ -1,0 +1,156 @@
+There are mainly two type of servers:
+1.Web server
+2.Application server
+
+1.Web server
+------------------------------------
+web-servers main intention is to provide environment to execute only the web application.
+Basically, an web application is a program that:
+Runs inside a web container,uses HTTP protocol for communication, response to request from web browser and mostly follow request-response model.
+
+
+A Web Server (like Apache Tomcat) provides:
+
+An environment (container) where Servlets and JSPs can run.
+HTTP request handling.
+Session management for web users.
+
+But it cannot handle distributed components like:
+Enterprise Java Beans (EJBs)
+Distributed transactions
+Remote method invocation (RMI)
+Messaging (JMS)
+So, web servers are limited to web applications only.
+
+Web Application Environment:
+-----------------------------
+Browser			    |
+   ↓			    |
+Web Server (Tomcat)	    |
+   ↓			    |
+Database		    |
+----------------------------
+
+2.Distributed application
+-----------------------------------------------
+A distributed application is one where:
+Multiple components (client + server + database, etc.) run on different machines.
+These components communicate over the network.
+Often includes remote method calls, transactions, load balancing, and messaging.
+Example:
+Banking System
+Client: ATM machine or mobile app
+Server: Central bank server with EJBs
+Database: Oracle DB
+Here, the client app communicates with remote business logic on the server using RMI or other protocols.
+
+
+
+
+An Application Server (like WildFly, GlassFish, or WebLogic) provides:
+Everything a Web Server provides (Servlet + JSP support)
+plus
+Extra services needed for distributed applications:
+EJB container for distributed business logic
+JMS for asynchronous messaging
+JTA for distributed transactions
+JNDI for resource lookup
+RMI-IIOP for remote object communication
+So, it can host:
+✅ Web Applications
+✅ Distributed / Enterprise Applications
+
+Distributed Application Environment:
+-------------------------------------
+Client Application (JavaFX/Android) |
+   ↓  (RMI, HTTP, JMS)		    |
+Application Server (WildFly)	    |
+   ↓			            |
+Database Server (Oracle/MySQL)	    |
+-------------------------------------
+
+
+
+
+
+Enterprise applicatiion is a combinatioin of both web-component and distributed componenet.
+If we prepare enterprise application only by using web component or only by usign distributed component then we will not get a full scale enterprise system . 
+
+
+
+
+1. Using only Web Components
+
+Web components = Servlets, JSP, JSF, Filters, Listeners, etc.
+They all run inside a web container (like Tomcat).
+
+✅ Possible?
+Yes — you can build an enterprise-like application using only web components, but there are limitations.
+
+✅ Example:
+
+A simple Employee Management System:
+
+JSP pages for UI
+
+Servlets for business logic
+
+JDBC for database access
+
+This can work fine on Tomcat, and might even serve hundreds of users.
+
+⚠️ But the problem:
+
+As the system grows:
+
+You’ll need transaction management
+
+Security across multiple modules
+
+Scalability
+
+Distributed communication (between multiple servers)
+
+Messaging (JMS)
+
+Load balancing
+
+These are not supported by a simple web container.
+
+➡ So yes, you can build a small or medium “enterprise-style” app with web components,
+but not a full-scale enterprise system that requires distributed services.
+
+
+
+
+🔹 2. Using only Distributed Components
+
+Distributed components = EJBs, JMS, JNDI, RMI, etc.
+They run in an application server (like WildFly, GlassFish, or WebLogic).
+
+✅ Possible?
+Yes, but incomplete for a typical user-facing application.
+
+✅ Example:
+
+A banking transaction engine built using EJBs and JMS:
+
+Handles remote clients via RMI or REST API
+
+Processes distributed transactions
+
+Connects to databases
+
+No web UI (only backend)
+
+That’s a distributed enterprise service, not a full web application.
+
+⚠️ But the limitation:
+
+There’s no presentation layer (no Servlets/JSP)
+
+You’d need a client application (like a desktop or mobile app) to access it.
+
+➡ So, you can create a distributed enterprise component, but not a full “application” that users access via browser.
+
+

@@ -1,0 +1,73 @@
+Q. If we place a jsp file under WEB-INF or classes folder then it is must to configure them in web.xml to provide url pattern. But if we keep a jsp page under application folder then can we configure a url pattern for it?
+****************************************************************************************
+---->Ans
+Yes , we can configure a url pattern for the jsp page that has been kept in application folder. Then we can access it using it name and also by using its url pattern.
+example:
+There is a jsp page "welcome.jsp" in application folder.
+	 	
+	<web-app>
+	<servlet>
+		<servlet-name>welcomejsp</servlet-name>
+		<jsp-file>/welcome.jsp</jsp-file>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>welcomejsp</servlet-name>
+		<url-pattern>/welcome</url-pattern>
+	</servlet-mapping>
+
+	</web-app>
+
+Note:
+if we want to make a jsp file as welcome file then we must provide the context relative path for that jsp file.
+	example:
+	<welcome-file-list>
+		<welcome-file>/WEB-INF/hello.jsp</welcome-file>
+	</welcome-file-list>
+
+the file hello.jsp present in WEB-INF folder. It is present inside application folder then 	
+	<welcome-file-list>
+		<welcome-file>/hello.jsp</welcome-file>
+	</welcome-file-list>
+
+
+NOTE:-------------------------------------------------->
+JSP comes with four packages.
+	1. javax.servlet.jsp
+It us used by the container to translate JSP pages into servlet.JspPage and HttpJspPage interfaces are two interfaces present inside the package.
+	2.javax.servlet.jsp.tagext
+It is used to devlop custom tags.
+	3.javax.el
+provide API for Unified expression language.
+	4.javax.servlet.jsp.el
+
+
+
+NOTE:------------------------------------------------>
+we can Override any method related to servlet , for that translated Servlet by using Scrpting element.
+
+NOTE:----------------------------------------------->
+WE don't need to restart Tomcat after adding a new JSP page.
+NOTE:----------------------------------------------->
+There are two types comment in JSP page:
+	1.JSP comment 
+<%--this is jsp comment --%>
+	JSP comment not sent to browser.If we inspect the response (web page) we will not see the JSP comment.
+
+	2.HTML comment
+<!--This is html comment-->
+Html comment is not processed by Container, adn sent to browser.If we inspect the response(webpage) we will see the Html comment.
+
+
+
+
+
+
+
+
+
+			Implicit Objects:
+
+
+

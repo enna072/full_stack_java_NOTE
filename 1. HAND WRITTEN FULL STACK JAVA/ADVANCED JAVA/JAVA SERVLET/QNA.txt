@@ -1,0 +1,7 @@
+Q.Why we must keep the Servlet classes Under classes Folder?
+*****************************************************************************
+---> First of all , files in the root (applicaiton directory) can be accessible directly from the browser. And we don't want user to download or view out .class code.
+
+The web container only loads classes  form WEB-INF/classes/ and WEB-INF/lib/ . not from the public web folder.
+
+When tomcat reads web.xml or annotaion @WebServlet , it looks for servlet classes in the classloader path(WEB-INF/classes),not in web root (application folder).
